@@ -1,6 +1,6 @@
 [package]
 name = "dioxus-cookie"
-version = "0.2.0"
+version = "0.3.0-alpha.1"
 edition = "2021"
 description = "Unified cookie storage for Dioxus fullstack apps that fills the gap in native platforms with keychain integration and encrypted file-vault fallback for simulators"
 license = "MIT"
@@ -45,7 +45,9 @@ thiserror = "2"
 urlencoding = "2"
 
 # Dioxus (for server and native cookie stores)
-dioxus = { version = "0.7", features = ["fullstack"], optional = true }
+# Pinned to the Dioxus prerelease this release is built against; prereleases
+# make no compatibility promise between each other.
+dioxus = { version = "=0.8.0-alpha.3", features = ["fullstack"], optional = true }
 
 # Native keyring
 keyring = { version = "3", features = ["apple-native", "linux-native", "windows-native"], optional = true }

@@ -306,6 +306,11 @@ pub fn init() {
     #[cfg(not(feature = "file-store"))]
     let store = STORE.get_or_init(KeyringCookieStore::new);
 
+    // Dioxus 0.8 builds reqwest with `rustls-no-provider` and installs the crypto
+    // provider inside `launch()`, which runs after this. Building a client without a
+    // provider panics, so install it here first (a no-op if one is already set).
+    dioxus::fullstack::install_default_crypto_provider();
+
     let client = reqwest::Client::builder()
         .cookie_store(true)
         .cookie_provider(store.clone())

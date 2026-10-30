@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0-alpha.1] - 2026-10-30
+
+### Changed
+
+- Require Dioxus `=0.8.0-alpha.3` (reqwest 0.13 through `dioxus::fullstack`).
+
+### Fixed
+
+- Native `init()` installs the rustls crypto provider before building its HTTP
+  client, since Dioxus 0.8 no longer bundles one into reqwest.
+
 ## [0.2.0] - 2025-01-27
 
 ### Added
