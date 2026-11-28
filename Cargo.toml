@@ -47,7 +47,7 @@ urlencoding = "2"
 # Dioxus (for server and native cookie stores)
 # Pinned to the Dioxus prerelease this release is built against; prereleases
 # make no compatibility promise between each other.
-dioxus = { version = "=0.8.0-alpha.3", features = ["fullstack"], optional = true }
+dioxus = { version = "=0.8.0-alpha.4", features = ["fullstack"], optional = true }
 
 # Native keyring
 keyring = { version = "3", features = ["apple-native", "linux-native", "windows-native"], optional = true }
